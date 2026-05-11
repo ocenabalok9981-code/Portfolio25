@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Prussian Paradox — দ্বিতীয় ফ্রেডরিক উইলিয়াম</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --prussian-blue: #003153;
+    --prussian-mid: #004a7c;
+    --prussian-light: #1a6a9a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-bright: #ffd700;
+    --cream: #f5f0e8;
+    --parchment: #ede4cc;
+    --dark-bg: #0a0d14;
+    --darker: #060810;
+    --red-accent: #8b1a1a;
+    --text-main: #2a1f0e;
+    --shadow-gold: rgba(201,168,76,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    font-family: 'Hind Siliguri', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  .cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: all 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--gold-bright);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+  }
+
+  /* ─── STAR BACKGROUND ─── */
+  .stars-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(0,49,83,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(26,106,154,0.2) 0%, transparent 50%),
+                var(--darker);
+    overflow: hidden;
+  }
+  .stars-bg::before {
+    content:'';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,215,0,0.6), transparent),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,215,0,0.4), transparent),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,215,0,0.3), transparent),
+      radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 15% 70%, rgba(255,215,0,0.5), transparent),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 60% 90%, rgba(255,215,0,0.4), transparent),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(2px 2px at 35% 25%, rgba(201,168,76,0.7), transparent),
+      radial-gradient(2px 2px at 75% 45%, rgba(201,168,76,0.6), transparent),
+      radial-gradient(2px 2px at 55% 65%, rgba(201,168,76,0.5), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  /* ─── MAIN WRAPPER ─── */
+  .main-wrapper { position: relative; z-index: 1; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(0,49,83,0.8) 0%, transparent 50%),
+      linear-gradient(315deg, rgba(139,26,26,0.3) 0%, transparent 40%);
+  }
+
+  .gate-watermark {
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 18vw;
+    opacity: 0.04;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .hero-eagle {
+    font-size: 5rem;
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.8));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+
+  .hero-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-bright), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+  }
+  .hero-title .line2 {
+    display: block;
+    color: var(--cream);
+    font-size: 0.6em;
+    letter-spacing: 0.05em;
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    margin-top: 8px;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: var(--parchment);
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-date-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 8px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.3em;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-date-badge::before, .hero-date-badge::after {
+    content: '◆';
+    position: absolute; top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+  .hero-date-badge::before { left: -10px; }
+  .hero-date-badge::after { right: -10px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '▾';
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 4px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  /* ─── GOLD DIVIDER ─── */
+  .gold-divider {
+    display: flex; align-items: center;
+    gap: 16px; padding: 0 40px;
+    margin: 20px 0;
+  }
+  .gold-divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .gold-divider .diamond { color: var(--gold); font-size: 1rem; }
+
+  /* ─── SECTION BASE ─── */
+  .section {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: -10px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute; bottom: -8px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .section-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: rgba(237,228,204,0.6);
+    font-size: 1rem;
+    margin-top: 16px;
+  }
+
+  /* ─── CONCEPT SECTION ─── */
+  .concept-bg {
+    background: linear-gradient(180deg, var(--darker) 0%, rgba(0,49,83,0.2) 50%, var(--darker) 100%);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .concept-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .concept-card {
+    background: rgba(0,49,83,0.3);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.4s ease;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .concept-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(201,168,76,0.15);
+  }
+  .concept-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(201,168,76,0.5));
+  }
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .card-body {
+    color: rgba(237,228,204,0.8);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 12px;
+    border: 1px solid;
+    font-size: 0.7rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .tag-good { border-color: #4CAF50; color: #4CAF50; }
+  .tag-bad { border-color: #f44336; color: #f44336; }
+  .tag-mixed { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── TIMELINE SECTION ─── */
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--gold), var(--gold), transparent);
+    transform: translateX(-50%);
+  }
+  @media (max-width: 700px) {
+    .timeline::before { left: 30px; }
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 50px;
+    position: relative;
+    align-items: flex-start;
+  }
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  @media (max-width: 700px) {
+    .timeline-item, .timeline-item:nth-child(even) {
+      flex-direction: column;
+      padding-left: 70px;
+    }
+  }
+
+  .timeline-content {
+    flex: 1;
+    background: rgba(0,49,83,0.25);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 24px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .timeline-content:hover {
+    border-color: var(--gold);
+    box-shadow: 0 10px 40px rgba(201,168,76,0.1);
+  }
+  .timeline-year {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 100px;
+    text-align: center;
+    padding-top: 18px;
+  }
+  @media (max-width: 700px) {
+    .timeline-year {
+      position: absolute; left: -70px;
+      font-size: 1rem; width: 60px;
+    }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%; top: 24px;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(201,168,76,0.6);
+    z-index: 1;
+  }
+  @media (max-width: 700px) {
+    .timeline-dot { left: 30px; }
+  }
+
+  .tl-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .tl-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .tl-body {
+    color: rgba(237,228,204,0.8);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* ─── VERDICT TABLE ─── */
+  .verdict-bg {
+    background: rgba(0,49,83,0.15);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .verdict-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  .verdict-table thead tr {
+    background: rgba(201,168,76,0.15);
+  }
+  .verdict-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 2px solid var(--gold);
+  }
+  .verdict-table td {
+    padding: 16px 20px;
+    color: rgba(237,228,204,0.85);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    vertical-align: top;
+  }
+  .verdict-table tr:hover td {
+    background: rgba(201,168,76,0.05);
+  }
+  .verdict-icon { font-size: 1.4rem; margin-right: 8px; }
+  .status-win {
+    color: #69f0ae;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .status-fail {
+    color: #ff6b6b;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .status-mixed {
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* ─── 3C FORMULA ─── */
+  .formula-section {
+    background: linear-gradient(135deg, rgba(0,49,83,0.4) 0%, rgba(0,10,20,0.8) 100%);
+    border: 1px solid var(--gold);
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin: 40px auto;
+    max-width: 900px;
+  }
+  .formula-section::before {
+    content: '3C';
+    position: absolute;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .formula-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.8rem;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(255,215,0,0.3);
+  }
+  .formula-sub {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    color: rgba(237,228,204,0.6);
+    margin-bottom: 40px;
+    font-size: 1rem;
+  }
+
+  .c-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 600px) {
+    .c-cards { grid-template-columns: 1fr; }
+  }
+
+  .c-card {
+    background: rgba(0,49,83,0.5);
+    border: 2px solid var(--gold);
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .c-card:hover {
+    background: rgba(0,74,124,0.5);
+    transform: scale(1.03);
+    box-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+  .c-letter {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .c-card:nth-child(1) .c-letter { color: #4fc3f7; text-shadow: 0 0 30px rgba(79,195,247,0.5); }
+  .c-card:nth-child(2) .c-letter { color: #a5d6a7; text-shadow: 0 0 30px rgba(165,214,167,0.5); }
+  .c-card:nth-child(3) .c-letter { color: #ef9a9a; text-shadow: 0 0 30px rgba(239,154,154,0.5); }
+
+  .c-word {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  .c-desc {
+    color: rgba(237,228,204,0.8);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .c-example {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: rgba(237,228,204,0.5);
+    font-style: italic;
+  }
+
+  /* ─── EAGLE QUOTE ─── */
+  .eagle-section {
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+  }
+  .eagle-quote-box {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(0,49,83,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 50px 60px;
+    position: relative;
+  }
+  .eagle-quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -30px; left: 30px;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .eagle-big { font-size: 4rem; margin-bottom: 20px; display: block;
+    animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(201,168,76,0.6)); }
+  .eagle-quote-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--parchment);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .eagle-sig {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ─── QUICK MEMORY PANEL ─── */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .memory-card {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .memory-card:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .memory-card .flip-front, .memory-card .flip-back {
+    transition: opacity 0.3s;
+  }
+  .memory-card .flip-back {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .memory-card:hover .flip-front { display: none; }
+  .memory-card:hover .flip-back { display: block; }
+  .mem-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .mem-key {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .mem-val {
+    font-size: 0.9rem;
+    color: rgba(237,228,204,0.7);
+    line-height: 1.5;
+  }
+
+  /* ─── PROGRESS BARS ─── */
+  .progress-section { margin-top: 40px; }
+  .progress-item { margin-bottom: 24px; }
+  .progress-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .prog-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .prog-score {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold-bright);
+  }
+  .progress-bar-bg {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    position: relative;
+    animation: fillBar 1.5s ease-out forwards;
+    animation-play-state: paused;
+  }
+  .progress-bar-fill.animated { animation-play-state: running; }
+  @keyframes fillBar {
+    from { width: 0; }
+    to { width: var(--fill); }
+  }
+  .fill-gold { background: linear-gradient(90deg, var(--prussian-mid), var(--gold)); --fill: 75%; }
+  .fill-blue { background: linear-gradient(90deg, var(--prussian-mid), #64b5f6); --fill: 60%; }
+  .fill-green { background: linear-gradient(90deg, #1b5e20, #69f0ae); --fill: 70%; }
+  .fill-red { background: linear-gradient(90deg, #7f0000, #ff6b6b); --fill: 40%; }
+  .fill-purple { background: linear-gradient(90deg, #4a148c, #ce93d8); --fill: 55%; }
+
+  /* ─── ORNAMENT ─── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+    opacity: 0.5;
+    margin: 30px 0;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 60px 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+  }
+  .footer-seal {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+  }
+  .footer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 0.8rem;
+    color: rgba(237,228,204,0.4);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.2em;
+  }
+
+  /* ─── TOOLTIP ─── */
+  .tooltip-word {
+    border-bottom: 1px dashed var(--gold);
+    cursor: help;
+    position: relative;
+  }
+  .tooltip-word::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 110%; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,20,40,0.95);
+    border: 1px solid var(--gold);
+    color: var(--parchment);
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-style: normal;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    font-family: 'Hind Siliguri', sans-serif;
+    z-index: 100;
+  }
+  .tooltip-word:hover::after { opacity: 1; }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(0,49,83,0.3));
+    border-left: 4px solid var(--gold);
+    padding: 20px 24px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .highlight-box .hb-icon {
+    position: absolute; top: -12px; left: 16px;
+    background: var(--darker);
+    padding: 0 8px;
+    font-size: 1.2rem;
+  }
+  .highlight-box p {
+    color: rgba(237,228,204,0.85);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(6,8,16,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 12px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 30px; list-style: none;
+  }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(237,228,204,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── TWO SIDES (ENLIGHTENED vs DESPOT) ─── */
+  .sides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 30px 0;
+    position: relative;
+  }
+  @media (max-width: 700px) { .sides-grid { grid-template-columns: 1fr; } }
+  .sides-grid::after {
+    content: 'VS';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+    background: var(--darker);
+    padding: 8px 12px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    width: 50px; height: 50px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+    box-shadow: 0 0 30px rgba(201,168,76,0.4);
+  }
+  @media (max-width: 700px) { .sides-grid::after { display: none; } }
+
+  .side-box {
+    padding: 36px 30px;
+    list-style: none;
+  }
+  .side-box.good { background: rgba(0,60,20,0.25); border: 1px solid rgba(69,160,100,0.4); }
+  .side-box.bad { background: rgba(80,0,0,0.25); border: 1px solid rgba(200,50,50,0.4); }
+  .side-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid;
+  }
+  .side-box.good .side-title { color: #69f0ae; border-color: rgba(105,240,174,0.3); }
+  .side-box.bad .side-title { color: #ff8a80; border-color: rgba(255,138,128,0.3); }
+
+  .side-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 14px;
+    color: rgba(237,228,204,0.8);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .side-item .bullet { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="stars-bg"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" href="#">⚔ Prussian Paradox</a>
+  <ul class="nav-links">
+    <li><a href="#concept">ধারণা</a></li>
+    <li><a href="#timeline">টাইমলাইন</a></li>
+    <li><a href="#verdict">মূল্যায়ন</a></li>
+    <li><a href="#formula">৩C ফর্মুলা</a></li>
+    <li><a href="#memory">মুখস্থ</a></li>
+  </ul>
+</nav>
+
+<div class="main-wrapper">
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="gate-watermark">PRUSSIA</div>
+  <span class="hero-eagle">🦅</span>
+  <p class="hero-label">শাসনকাল ১৭৮৬ — ১৭৯৭</p>
+  <h1 class="hero-title">
+    <span class="line1">The Prussian Paradox</span>
+    <span class="line2">দ্বিতীয় ফ্রেডরিক উইলিয়াম</span>
+  </h1>
+  <p class="hero-subtitle">আলোকিত আদর্শ বনাম রাজকীয় স্বৈরাচার — একটি রাজার দুই মুখ</p>
+  <div class="hero-date-badge">Frederick William II &nbsp;·&nbsp; Prussia &nbsp;·&nbsp; 1786–1797</div>
+  <div class="scroll-hint">নিচে স্ক্রল করো</div>
+</section>
+
+<!-- ════ INTRO ════ -->
+<div class="section reveal" id="concept">
+  <div class="section-header">
+    <div class="section-number">০১</div>
+    <h2 class="section-title">জ্ঞানদীপ্ত স্বৈরাচার কী?</h2>
+    <p class="section-subtitle">Enlightened Despot — ধারণাটা বোঝো আগে</p>
+  </div>
+
+  <div class="highlight-box">
+    <span class="hb-icon">💡</span>
+    <p>একজন <span class="tooltip-word" data-tip="আলোকিত স্বৈরাচারী শাসক">'জ্ঞানদীপ্ত স্বৈরাচারী'</span> শাসক তিনিই, যিনি <strong style="color:var(--gold-light)">একচ্ছত্র ক্ষমতার অধিকারী হয়েও</strong> জনগণের কল্যাণে এবং যুক্তিবাদী সংস্কারে বিশ্বাস করেন। তিনি <em>Enlightenment</em> দর্শনের আলোয় শাসন করেন — কিন্তু ক্ষমতা ছাড়েন না।</p>
+  </div>
+
+  <div class="concept-cards">
+    <div class="concept-card reveal">
+      <span class="card-icon">👑</span>
+      <div class="card-title">একচ্ছত্র ক্ষমতা</div>
+      <p class="card-body">রাজার হাতে সর্বোচ্চ ক্ষমতা — কোনো সংসদ বা নির্বাচন নেই। কিন্তু তিনি সেই ক্ষমতা জনকল্যাণে ব্যবহারের দাবিদার।</p>
+      <span class="card-tag tag-mixed">মিশ্র</span>
+    </div>
+    <div class="concept-card reveal">
+      <span class="card-icon">📚</span>
+      <div class="card-title">জ্ঞান ও যুক্তি</div>
+      <p class="card-body">Enlightenment দর্শন — Voltaire, Rousseau-র আদর্শে বিশ্বাসী। বিজ্ঞান, আইন ও শিল্পের পৃষ্ঠপোষক।</p>
+      <span class="card-tag tag-good">ইতিবাচক</span>
+    </div>
+    <div class="concept-card reveal">
+      <span class="card-icon">⚖️</span>
+      <div class="card-title">সংস্কারের প্রতিশ্রুতি</div>
+      <p class="card-body">দ্বিতীয় ফ্রেডরিক উইলিয়াম এই মাপকাঠিতে আংশিক পাস — কিছু সংস্কার করেছেন, কিন্তু শেষে সেন্সরশিপে ঝুঁকেছেন।</p>
+      <span class="card-tag tag-bad">বিতর্কিত</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TWO SIDES ════ -->
+<div class="section reveal">
+  <div class="section-header">
+    <div class="section-number">০২</div>
+    <h2 class="section-title">দুই মুখ, এক রাজা</h2>
+    <p class="section-subtitle">আলোর দিক ও অন্ধকারের দিক</p>
+  </div>
+
+  <div class="sides-grid">
+    <div class="side-box good">
+      <div class="side-title">✅ জ্ঞানদীপ্ত দিক</div>
+      <div class="side-item"><span class="bullet">🏛️</span><span><strong>ব্রান্ডেনবার্গ গেট</strong> — ১৭৮৮ সালে নির্মাণ শুরু। আজও ইউরোপের অন্যতম আইকনিক স্থাপত্য।</span></div>
+      <div class="side-item"><span class="bullet">🎵</span><span><strong>শিল্পের পৃষ্ঠপোষকতা</strong> — সঙ্গীত ও স্থাপত্যে বিশাল বিনিয়োগ। প্রুশিয়াকে সাংস্কৃতিক কেন্দ্র বানালেন।</span></div>
+      <div class="side-item"><span class="bullet">📜</span><span><strong>Allgemeines Landrecht (১৭৯৪)</strong> — বিশাল দেওয়ানি আইন সংহিতা। প্রুশিয়ার বিচার ব্যবস্থা আধুনিক হলো।</span></div>
+      <div class="side-item"><span class="bullet">🕌</span><span><strong>ধর্মীয় সহনশীলতা</strong> — বিভিন্ন ধর্মীয় গোষ্ঠীর সহাবস্থান বজায় রাখলেন।</span></div>
+      <div class="side-item"><span class="bullet">🌾</span><span><strong>কৃষি ও বাণিজ্য</strong> — কৃষকদের জন্য ছোট পদক্ষেপ, শুল্ক নীতিতে পরিবর্তন।</span></div>
+    </div>
+    <div class="side-box bad">
+      <div class="side-title">❌ স্বৈরাচারী দিক</div>
+      <div class="side-item"><span class="bullet">🚫</span><span><strong>Woellner's Edicts (১৭৮৮)</strong> — মুক্তচিন্তা ও সংবাদপত্রের স্বাধীনতার ওপর সেন্সরশিপ। জ্ঞানদীপ্ত আদর্শের সরাসরি বিরোধী।</span></div>
+      <div class="side-item"><span class="bullet">💸</span><span><strong>রাজকোষ শূন্য</strong> — ফ্রেডরিক দ্য গ্রেটের জমানো কোটি কোটি টাকা বিলাসিতায় উড়িয়ে দিলেন।</span></div>
+      <div class="side-item"><span class="bullet">👸</span><span><strong>উপপত্নী-কেন্দ্রিক দরবার</strong> — ব্যক্তিগত জীবন রাষ্ট্রনীতিকে প্রভাবিত করল।</span></div>
+      <div class="side-item"><span class="bullet">⚔️</span><span><strong>ফরাসি বিপ্লব মোকাবিলায় ব্যর্থতা</strong> — অস্ট্রিয়ার সাথে জোট বেঁধেও যুদ্ধে সাফল্য এলো না।</span></div>
+      <div class="side-item"><span class="bullet">😨</span><span><strong>বিপ্লবের ভয়ে রক্ষণশীল</strong> — ফরাসি বিপ্লব দেখে আতঙ্কিত হয়ে আরও কঠোর হলেন।</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TIMELINE ════ -->
+<div style="border-top:1px solid rgba(201,168,76,0.15); border-bottom:1px solid rgba(201,168,76,0.15); padding: 60px 0; margin-bottom: 0;" id="timeline">
+<div class="section reveal">
+  <div class="section-header">
+    <div class="section-number">০৩</div>
+    <h2 class="section-title">ঘটনার টাইমলাইন</h2>
+    <p class="section-subtitle">শাসনকালের গুরুত্বপূর্ণ মুহূর্তগুলো</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৮৬</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">👑</div>
+        <div class="tl-title">সিংহাসনে আরোহণ</div>
+        <p class="tl-body">ফ্রেডরিক দ্য গ্রেটের মৃত্যুর পর দ্বিতীয় ফ্রেডরিক উইলিয়াম রাজা হন। বিশাল এক ছায়ার নিচে শুরু হয় তার রাজত্ব। তিনি ঘোষণা করেন সংস্কারের প্রতিশ্রুতি।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৮৮</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">🏛️</div>
+        <div class="tl-title">ব্রান্ডেনবার্গ গেট নির্মাণ + ভোলনার ডিক্রি</div>
+        <p class="tl-body">একই বছরে দুটি বিপরীত ঘটনা! <strong style="color:#69f0ae">ব্রান্ডেনবার্গ গেটের নির্মাণ শুরু</strong> — ইউরোপের অন্যতম সুন্দর স্থাপত্য। একই সাথে <strong style="color:#ff8a80">Woellner-এর ডিক্রি</strong> — মুক্তচিন্তার উপর কুঠারাঘাত।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৯৩</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">🗺️</div>
+        <div class="tl-title">পোল্যান্ডের দ্বিতীয় বিভাজন</div>
+        <p class="tl-body">রাশিয়ার সাথে মিলে পোল্যান্ড ভাগ করলেন। প্রুশিয়া পেল ডানজিগ সহ বিশাল ভূখণ্ড। ভূরাজনৈতিক দিক থেকে বড় সাফল্য।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৯৪</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">📜</div>
+        <div class="tl-title">Allgemeines Landrecht — নতুন আইন সংহিতা</div>
+        <p class="tl-body">প্রুশিয়ার ইতিহাসে সবচেয়ে বিস্তারিত দেওয়ানি আইন। হাজারো ধারায় সাজানো এই আইন বিচার ব্যবস্থাকে আধুনিক করল। এটি তার সেরা অর্জনগুলোর একটি।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৯৫</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">✍️</div>
+        <div class="tl-title">বাসেলের সন্ধি — ফ্রান্সের সাথে শান্তি</div>
+        <p class="tl-body">ফরাসি বিপ্লবী সেনাবাহিনীর বিরুদ্ধে লড়াইয়ে ব্যর্থ হয়ে তিনি ফ্রান্সের সাথে আলাদা শান্তি করলেন। অনেকে এটিকে কাপুরুষতা বললেন।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৯৫</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">🗺️</div>
+        <div class="tl-title">পোল্যান্ডের তৃতীয় বিভাজন</div>
+        <p class="tl-body">পোল্যান্ড সম্পূর্ণ মুছে গেল মানচিত্র থেকে। প্রুশিয়া পেল ওয়ারশ। কিন্তু এই বিস্তার ভবিষ্যতে অনেক সমস্যার বীজ বুনে দিল।</p>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">১৭৯৭</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="tl-icon">⚰️</div>
+        <div class="tl-title">মৃত্যু — এক বিতর্কিত উত্তরাধিকার</div>
+        <p class="tl-body">মাত্র ৫৩ বছর বয়সে মারা গেলেন। রেখে গেলেন একটি প্রায় শূন্য রাজকোষ, একটি আধুনিক আইন সংহিতা, এবং একটি ব্রান্ডেনবার্গ গেট।</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ════ VERDICT TABLE ════ -->
+<div class="verdict-bg" id="verdict">
+<div class="section reveal">
+  <div class="section-header">
+    <div class="section-number">০৪</div>
+    <h2 class="section-title">চূড়ান্ত মূল্যায়ন</h2>
+    <p class="section-subtitle">কোথায় পাস, কোথায় ফেল?</p>
+  </div>
+
+  <table class="verdict-table">
+    <thead>
+      <tr>
+        <th>বিভাগ</th>
+        <th>অর্জন / ঘটনা</th>
+        <th>ফলাফল</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="verdict-icon">🏛️</span><strong style="color:var(--gold-light)">সংস্কৃতি</strong></td>
+        <td>ব্রান্ডেনবার্গ গেট নির্মাণ, সঙ্গীত পৃষ্ঠপোষকতা, বার্লিনকে সাংস্কৃতিক কেন্দ্র করা</td>
+        <td><span class="status-win">✔ সফল</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">📜</span><strong style="color:var(--gold-light)">আইন</strong></td>
+        <td>Allgemeines Landrecht (১৭৯৪) — প্রুশিয়ার আধুনিক দেওয়ানি আইন</td>
+        <td><span class="status-win">✔ সফল</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">🕌</span><strong style="color:var(--gold-light)">ধর্মীয় নীতি</strong></td>
+        <td>শুরুতে সহনশীলতা; কিন্তু ১৭৮৮-এর ডিক্রিতে ধর্মীয় শিক্ষায় সেন্সরশিপ আরোপ</td>
+        <td><span class="status-mixed">◈ মিশ্র</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">🗺️</span><strong style="color:var(--gold-light)">পররাষ্ট্র নীতি</strong></td>
+        <td>পোল্যান্ড বিভাজনে সাফল্য; ফরাসি বিপ্লব মোকাবিলায় ব্যর্থতা</td>
+        <td><span class="status-mixed">◈ মিশ্র</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">🚫</span><strong style="color:var(--gold-light)">মুক্তচিন্তা</strong></td>
+        <td>Woellner's Edicts — সংবাদপত্র ও বিশ্ববিদ্যালয়ে সেন্সরশিপ। জ্ঞানদীপ্ত আদর্শের বিরোধ</td>
+        <td><span class="status-fail">✘ ব্যর্থ</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">💰</span><strong style="color:var(--gold-light)">অর্থনীতি</strong></td>
+        <td>পূর্বসূরির জমানো রাজকোষ প্রায় শূন্য করে ফেললেন বিলাসিতায়</td>
+        <td><span class="status-fail">✘ ব্যর্থ</span></td>
+      </tr>
+      <tr>
+        <td><span class="verdict-icon">👤</span><strong style="color:var(--gold-light)">ব্যক্তিত্ব</strong></td>
+        <td>অদূরদর্শী, বিলাসপ্রিয়, ফরাসি বিপ্লবের ভয়ে রক্ষণশীল হয়ে গেলেন</td>
+        <td><span class="status-fail">✘ ব্যর্থ</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SCORE BARS -->
+  <div class="progress-section reveal" style="margin-top:50px;">
+    <h3 style="font-family:'Cinzel',serif;color:var(--gold-light);letter-spacing:0.2em;text-transform:uppercase;font-size:0.9rem;margin-bottom:24px;">মূল্যায়নের স্কেল</h3>
+
+    <div class="progress-item">
+      <div class="progress-label">
+        <span class="prog-name">🏛️ সাংস্কৃতিক অবদান</span>
+        <span class="prog-score">৭৫/১০০</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill fill-gold" data-fill="75%"></div></div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-label">
+        <span class="prog-name">📜 আইনি সংস্কার</span>
+        <span class="prog-score">৭০/১০০</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill fill-blue" data-fill="70%"></div></div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-label">
+        <span class="prog-name">🗺️ ভূখণ্ড বিস্তার</span>
+        <span class="prog-score">৬৫/১০০</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill fill-green" data-fill="65%"></div></div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-label">
+        <span class="prog-name">🚫 মুক্তচিন্তার স্বাধীনতা</span>
+        <span class="prog-score">২৫/১০০</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill fill-red" data-fill="25%"></div></div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-label">
+        <span class="prog-name">💰 অর্থনৈতিক ব্যবস্থাপনা</span>
+        <span class="prog-score">৩০/১০০</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill fill-purple" data-fill="30%"></div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ════ 3C FORMULA ════ -->
+<div class="section reveal" id="formula">
+  <div class="section-header">
+    <div class="section-number">০৫</div>
+    <h2 class="section-title">দ্রুত মুখস্থের যাদু</h2>
+    <p class="section-subtitle">মাত্র ৩টি C মনে রাখো — সব উত্তর বেরিয়ে আসবে!</p>
+  </div>
+
+  <div class="formula-section">
+    <div class="formula-title">✦ ৩-C ম্যাজিক ফর্মুলা ✦</div>
+    <p class="formula-sub">"Culture → Code → Censorship" — এই তিনটি শব্দে পুরো রাজত্ব বোঝানো যায়</p>
+
+    <div class="c-cards">
+      <div class="c-card">
+        <span class="c-letter">C</span>
+        <div class="c-word">Culture</div>
+        <p class="c-desc">সংস্কৃতি ও শিল্পের পৃষ্ঠপোষক। ব্রান্ডেনবার্গ গেট তৈরি করলেন। সঙ্গীত ও স্থাপত্যে বিশাল বিনিয়োগ।</p>
+        <p class="c-example">🏛️ Brandenburg Gate = ১৭৮৮</p>
+      </div>
+      <div class="c-card">
+        <span class="c-letter">C</span>
+        <div class="c-word">Code of Law</div>
+        <p class="c-desc">১৭৯৪ সালের আইন সংহিতা। প্রুশিয়ার বিচার ব্যবস্থাকে আধুনিক করল। তার সেরা আইনি অবদান।</p>
+        <p class="c-example">📜 Allgemeines Landrecht = ১৭৯৪</p>
+      </div>
+      <div class="c-card">
+        <span class="c-letter">C</span>
+        <div class="c-word">Censorship</div>
+        <p class="c-desc">Woellner-এর ডিক্রিতে মুক্তচিন্তা দমন। এটিই তার 'জ্ঞানদীপ্ত' পরিচয়ের সবচেয়ে বড় কলঙ্ক।</p>
+        <p class="c-example">🚫 Woellner's Edicts = ১৭৮৮</p>
+      </div>
+    </div>
+
+    <div style="margin-top:30px;padding:20px;background:rgba(0,49,83,0.4);border:1px solid rgba(201,168,76,0.4);">
+      <p style="font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">পরীক্ষায় যা লিখবে:</p>
+      <p style="color:rgba(237,228,204,0.8);font-size:0.9rem;line-height:1.7;">দ্বিতীয় ফ্রেডরিক উইলিয়াম আংশিকভাবে জ্ঞানদীপ্ত স্বৈরাচার ছিলেন — <strong style="color:#4fc3f7">Culture</strong> ও <strong style="color:#a5d6a7">Code of Law</strong>-এ সংস্কার করেছেন, কিন্তু <strong style="color:#ef9a9a">Censorship</strong> আরোপ করে জ্ঞানদীপ্ত আদর্শের বিরোধিতা করেছেন।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ QUICK MEMORY CARDS ════ -->
+<div class="section reveal" id="memory">
+  <div class="section-header">
+    <div class="section-number">০৬</div>
+    <h2 class="section-title">ফ্ল্যাশকার্ড — হোভার করো!</h2>
+    <p class="section-subtitle">কার্ডের উপর মাউস রাখো, উত্তর বেরিয়ে আসবে ✨</p>
+  </div>
+
+  <div class="memory-grid">
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">📅</span>
+        <div class="mem-key">শাসনকাল</div>
+        <div class="mem-val">কখন থেকে কখন পর্যন্ত?</div>
+      </div>
+      <div class="flip-back">১৭৮৬ — ১৭৯৭<br><small>মাত্র ১১ বছর</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">🏛️</span>
+        <div class="mem-key">ব্রান্ডেনবার্গ গেট</div>
+        <div class="mem-val">কত সালে নির্মাণ?</div>
+      </div>
+      <div class="flip-back">১৭৮৮ সালে শুরু<br><small>Carl Gotthard Langhans-এর ডিজাইনে</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">📜</span>
+        <div class="mem-key">আইন সংহিতা</div>
+        <div class="mem-val">কোন আইন, কত সালে?</div>
+      </div>
+      <div class="flip-back">Allgemeines Landrecht<br><small>১৭৯৪ সাল</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">🚫</span>
+        <div class="mem-key">সেন্সরশিপ ডিক্রি</div>
+        <div class="mem-val">কার নামে, কত সালে?</div>
+      </div>
+      <div class="flip-back">Woellner's Edicts<br><small>১৭৮৮ সাল — মুক্তচিন্তা দমন</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">🗺️</span>
+        <div class="mem-key">পোল্যান্ড বিভাজন</div>
+        <div class="mem-val">কতবার, কী পেল?</div>
+      </div>
+      <div class="flip-back">২য় (১৭৯৩) ও ৩য় (১৭৯৫)<br><small>ডানজিগ + ওয়ারশ পেল প্রুশিয়া</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">👤</span>
+        <div class="mem-key">পূর্বসূরি কে?</div>
+        <div class="mem-val">কার ছায়ায় ছিলেন?</div>
+      </div>
+      <div class="flip-back">Frederick the Great<br><small>(ফ্রেডরিক দ্য গ্রেট)</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">💡</span>
+        <div class="mem-key">৩-C ফর্মুলা</div>
+        <div class="mem-val">কী কী?</div>
+      </div>
+      <div class="flip-back">Culture + Code of Law + Censorship<br><small>এই তিনটিতেই পুরো রাজত্ব!</small></div>
+    </div>
+    <div class="memory-card">
+      <div class="flip-front">
+        <span class="mem-icon">⚖️</span>
+        <div class="mem-key">চূড়ান্ত রায়</div>
+        <div class="mem-val">জ্ঞানদীপ্ত? নাকি স্বৈরাচার?</div>
+      </div>
+      <div class="flip-back">আংশিক জ্ঞানদীপ্ত!<br><small>শুরুতে হ্যাঁ, শেষে সেন্সরশিপে না</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EAGLE QUOTE ════ -->
+<div class="eagle-section reveal">
+  <div class="ornament">◆ ◈ ◆ ◈ ◆</div>
+  <div class="eagle-quote-box">
+    <span class="eagle-big">🦅</span>
+    <p class="eagle-quote-text">
+      "দ্বিতীয় ফ্রেডরিক উইলিয়াম ছিলেন এমন একজন রাজা যিনি প্রজাদের ভালো চেয়েছিলেন, কিন্তু শাসনের কঠিন চাপে পড়ে শেষ পর্যন্ত একজন সাধারণ স্বৈরাচারী শাসকে পরিণত হয়েছিলেন। তিনি ছিলেন আলো ও অন্ধকারের মাঝে এক বিতর্কিত সন্ধিক্ষণ।"
+    </p>
+    <p class="eagle-sub" style="color:rgba(237,228,204,0.5);font-size:0.85rem;margin-bottom:16px;font-family:'Hind Siliguri',sans-serif;">৩-টি C মাথায় রাখলে পুরো উত্তরটা তোমার হাতের মুঠোয়!</p>
+    <div class="eagle-sig">— The Royal Eagle, Guardian of Prussian History</div>
+  </div>
+  <div class="ornament" style="margin-top:30px;">◆ ◈ ◆ ◈ ◆</div>
+</div>
+
+<!-- ════ SUMMARY BOX ════ -->
+<div class="section reveal">
+  <div style="background:linear-gradient(135deg,rgba(0,49,83,0.5),rgba(0,20,40,0.8));border:2px solid var(--gold);padding:50px 40px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, rgba(201,168,76,0.05), transparent 70%);pointer-events:none;"></div>
+    <h3 style="font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--gold-bright);margin-bottom:20px;text-shadow:0 0 20px rgba(255,215,0,0.3);">পরীক্ষায় এক নজরে</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left;margin-top:20px;">
+      <div style="border-left:3px solid #4fc3f7;padding-left:16px;">
+        <div style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.2em;color:#4fc3f7;text-transform:uppercase;margin-bottom:6px;">C — Culture</div>
+        <div style="color:rgba(237,228,204,0.8);font-size:0.9rem;line-height:1.6;">ব্রান্ডেনবার্গ গেট (১৭৮৮), সঙ্গীত পৃষ্ঠপোষকতা, বার্লিনকে সাংস্কৃতিক কেন্দ্র করা</div>
+      </div>
+      <div style="border-left:3px solid #a5d6a7;padding-left:16px;">
+        <div style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.2em;color:#a5d6a7;text-transform:uppercase;margin-bottom:6px;">C — Code of Law</div>
+        <div style="color:rgba(237,228,204,0.8);font-size:0.9rem;line-height:1.6;">Allgemeines Landrecht (১৭৯৪) — আধুনিক দেওয়ানি আইন সংহিতা</div>
+      </div>
+      <div style="border-left:3px solid #ef9a9a;padding-left:16px;">
+        <div style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.2em;color:#ef9a9a;text-transform:uppercase;margin-bottom:6px;">C — Censorship</div>
+        <div style="color:rgba(237,228,204,0.8);font-size:0.9rem;line-height:1.6;">Woellner's Edicts (১৭৮৮) — মুক্তচিন্তা দমন। জ্ঞানদীপ্ত আদর্শের কলঙ্ক।</div>
+      </div>
+    </div>
+    <div style="margin-top:30px;padding:16px;background:rgba(201,168,76,0.1);border:1px dashed rgba(201,168,76,0.4);">
+      <p style="font-family:'IM Fell English',serif;font-style:italic;color:var(--parchment);font-size:1.05rem;line-height:1.6;">
+        চূড়ান্ত রায়: তিনি একজন <strong style="color:var(--gold-bright)">"আংশিক জ্ঞানদীপ্ত স্বৈরাচারী"</strong> — আদর্শ ছিল কিন্তু সাহস ছিল না সেই আদর্শে অটল থাকার।
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+  <span class="footer-seal">🦅</span>
+  <div class="footer-title">The Prussian Paradox</div>
+  <div class="footer-sub">Frederick William II · Prussia · 1786–1797</div>
+  <div style="margin-top:20px;font-size:0.75rem;color:rgba(201,168,76,0.3);font-family:'Cinzel',serif;letter-spacing:0.2em;">
+    CULTURE · CODE · CENSORSHIP
+  </div>
+</footer>
+
+</div><!-- end main-wrapper -->
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorDot = document.getElementById('cursorDot');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    cursorDot.style.left = e.clientX + 'px';
+    cursorDot.style.top = e.clientY + 'px';
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate progress bars
+        entry.target.querySelectorAll('.progress-bar-fill').forEach(bar => {
+          const fill = bar.getAttribute('data-fill');
+          bar.style.setProperty('--fill', fill);
+          bar.classList.add('animated');
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Progress bars global trigger
+  const allBars = document.querySelectorAll('.progress-bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fill = entry.target.getAttribute('data-fill');
+        entry.target.style.setProperty('--fill', fill);
+        entry.target.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.5 });
+  allBars.forEach(b => barObserver.observe(b));
+</script>
+</body>
+</html>
